@@ -1,0 +1,37 @@
+# Python virtual environments
+venv/
+.venv/
+
+# Model files
+*.pth
+*.pt
+*.onnx
+*.h5
+*.keras
+
+# Datasets and generated artifacts
+datasets/
+artifacts/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Node.js
+node_modules/
+dist/
+build/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

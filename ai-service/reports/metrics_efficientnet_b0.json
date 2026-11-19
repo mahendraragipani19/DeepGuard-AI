@@ -1,0 +1,29 @@
+{
+  "model_name": "efficientnet_b0",
+  "architecture": "EFFICIENTNET_B0",
+  "dataset_name": "custom_split (see datasets/splits/split_manifest.json)",
+  "test_samples_count": 10,
+  "evaluation_date": "2026-10-29T17:33:56Z",
+  "latency_ms": 46.39,
+  "model_size_mb": 15.58,
+  "accuracy": 0.5,
+  "precision": 0.5,
+  "recall": 1.0,
+  "f1_score": 0.6667,
+  "roc_auc": 0.5,
+  "confusion_matrix": {
+    "tp": 5,
+    "fp": 5,
+    "tn": 0,
+    "fn": 0
+  },
+  "threshold_used": 0.5,
+  "roc_curve_fpr": [
+    0.0,
+    1.0
+  ],
+  "roc_curve_tpr": [
+    0.0,
+    1.0
+  ]
+}
