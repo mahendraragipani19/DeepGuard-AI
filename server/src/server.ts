@@ -1,3 +1,6 @@
+import dns from "dns";
+
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -48,7 +51,7 @@ app.get('/health', async (_req: Request, res: Response) => {
   let aiStatus = 'unreachable';
   let aiDetails = null;
   try {
-    const r = await axios.get(`${config.aiServiceUrl}/health`, { timeout: 3000 });
+    const r = await axios.get(`${config.aiServiceUrl}/health`, { timeout: 30000 });
     if (r.status === 200) { aiStatus = 'connected'; aiDetails = r.data; }
   } catch {
     aiStatus = 'disconnected';
