@@ -79,14 +79,20 @@ def analyze_video(
     """Sample frames from video, run inference on each, and aggregate."""
     start_total = time.perf_counter()
 
-    info         = validate_video(file_path)
+    info = validate_video(file_path)
     duration_sec = info["duration_sec"]
-    fps          = info["fps"]
+    fps = info["fps"]
     total_frames = info["total_frames"]
 
-    cap            = cv2.VideoCapture(file_path)
-    frame_interval = max(1, int(fps * sample_interval_sec))
+    cap = cv2.VideoCapture(file_path)
 
+    # Limit video inference to a maximum of 30 sampled frames.
+    max_sampled_frames = 30
+    effective_interval = max(
+        sample_interval_sec,
+        duration_sec / max_sampled_frames
+    )
+    frame_interval = max(1, int(fps * effective_interval))
     frame_results  = []
     frame_index    = 0
     sampled_count  = 0
