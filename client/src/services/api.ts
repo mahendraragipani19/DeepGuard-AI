@@ -43,6 +43,7 @@ export const detectImageFile = async (
   return response.data;
 };
 
+
 export const detectVideoFile = async (
   file: File,
   sampleIntervalSec: number = 1.0,
@@ -53,9 +54,15 @@ export const detectVideoFile = async (
   formData.append('sample_interval_sec', sampleIntervalSec.toString());
   formData.append('model_name', modelName);
 
-  const response = await apiClient.post<VideoDetectionResult>('/detect/video', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  });
+  const response = await apiClient.post<VideoDetectionResult>(
+    '/detect/video',
+    formData,
+    {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 180000,
+    }
+  );
+
   return response.data;
 };
 
