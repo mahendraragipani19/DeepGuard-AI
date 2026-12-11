@@ -18,10 +18,12 @@ export const apiClient = axios.create({
 
 // Centralized API calls
 export const checkSystemHealth = async (): Promise<ServiceHealth> => {
-  const response = await axios.get<ServiceHealth>('/health', { timeout: 8000 });
+  const response = await axios.get<ServiceHealth>(
+    'https://deepguard-ai-xjaz.onrender.com/health',
+    { timeout: 30000 }
+  );
   return response.data;
 };
-
 export const fetchModelsList = async (): Promise<ModelInfo[]> => {
   const response = await apiClient.get<{ models: ModelInfo[] }>('/evaluation/models');
   return response.data.models;
